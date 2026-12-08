@@ -75,11 +75,15 @@ class DiscoverScreen extends ConsumerWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     FloatingActionButton(
+                      key: const Key('pass_btn'),
                       heroTag: 'pass_btn',
                       backgroundColor: Colors.white,
                       elevation: 4,
-                      child: const Icon(Icons.close,
-                          color: AppColors.clayRed, size: 28),
+                      child: const Icon(
+                        Icons.close,
+                        color: AppColors.clayRed,
+                        size: 28,
+                      ),
                       onPressed: () {
                         if (jobs.isNotEmpty) {
                           ref.read(deckJobsProvider.notifier).removeTopCard();
@@ -88,15 +92,24 @@ class DiscoverScreen extends ConsumerWidget {
                     ),
                     const SizedBox(width: 32),
                     FloatingActionButton(
+                      key: const Key('apply_btn'),
                       heroTag: 'apply_btn',
                       backgroundColor: AppColors.forestGreen,
                       elevation: 4,
-                      child: const Icon(Icons.favorite,
-                          color: Colors.white, size: 28),
+                      child: const Icon(
+                        Icons.favorite,
+                        color: Colors.white,
+                        size: 28,
+                      ),
                       onPressed: () {
                         if (jobs.isNotEmpty) {
                           _handleRightSwipe(
-                              context, ref, jobs.first, profile, cvs);
+                            context,
+                            ref,
+                            jobs.first,
+                            profile,
+                            cvs,
+                          );
                         }
                       },
                     ),
@@ -152,9 +165,7 @@ class DiscoverScreen extends ConsumerWidget {
 
     // Simulate async Hangfire confirmation email job completion
     Future.delayed(const Duration(seconds: 2), () {
-      ref
-          .read(applicationsProvider.notifier)
-          .updateStatus(newApp.id, 'Sent');
+      ref.read(applicationsProvider.notifier).updateStatus(newApp.id, 'Sent');
     });
 
     ScaffoldMessenger.of(context).showSnackBar(
@@ -178,8 +189,11 @@ class DiscoverScreen extends ConsumerWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.warning_amber_rounded,
-                  size: 48, color: AppColors.clayRed),
+              const Icon(
+                Icons.warning_amber_rounded,
+                size: 48,
+                color: AppColors.clayRed,
+              ),
               const SizedBox(height: 12),
               const Text(
                 'Choose a CV to apply',

@@ -1,0 +1,12 @@
+# .NET build output
+bin/
+obj/
+.vs/
+*.user
+
+# Angular scratch builds from parallel agents
+HuntFrontEnd/.tmp-build/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

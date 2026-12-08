@@ -39,17 +39,17 @@ class Job {
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'title': title,
-        'companyName': companyName,
-        'oneLinePitch': oneLinePitch,
-        'requiredSkills': requiredSkills,
-        'salaryMin': salaryMin,
-        'salaryMax': salaryMax,
-        'workStyle': workStyle,
-        'experienceLevel': experienceLevel,
-        'compatibilityScore': compatibilityScore,
-      };
+    'id': id,
+    'title': title,
+    'companyName': companyName,
+    'oneLinePitch': oneLinePitch,
+    'requiredSkills': requiredSkills,
+    'salaryMin': salaryMin,
+    'salaryMax': salaryMax,
+    'workStyle': workStyle,
+    'experienceLevel': experienceLevel,
+    'compatibilityScore': compatibilityScore,
+  };
 }
 
 class CvDocument {

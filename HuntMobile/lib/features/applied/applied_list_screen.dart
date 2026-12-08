@@ -14,22 +14,27 @@ class AppliedListScreen extends ConsumerWidget {
     final theme = Theme.of(context);
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('My Applications'),
-      ),
+      appBar: AppBar(title: const Text('My Applications')),
       body: SafeArea(
         child: applications.isEmpty
             ? Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Icon(Icons.send_outlined,
-                        size: 48, color: AppColors.textMuted),
+                    const Icon(
+                      Icons.send_outlined,
+                      size: 48,
+                      color: AppColors.textMuted,
+                    ),
                     const SizedBox(height: 12),
-                    Text('No applications yet',
-                        style: theme.textTheme.titleLarge),
+                    Text(
+                      'No applications yet',
+                      style: theme.textTheme.titleLarge,
+                    ),
                     const SizedBox(height: 8),
-                    const Text('Right swipe on job cards to send applications.'),
+                    const Text(
+                      'Right swipe on job cards to send applications.',
+                    ),
                   ],
                 ),
               )
@@ -46,23 +51,32 @@ class AppliedListScreen extends ConsumerWidget {
                       border: Border.all(color: AppColors.mutedGray),
                     ),
                     child: ListTile(
-                      title: Text(app.jobTitle,
-                          style: const TextStyle(fontWeight: FontWeight.bold)),
+                      title: Text(
+                        app.jobTitle,
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
                       subtitle: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(app.companyName,
-                              style: const TextStyle(color: AppColors.textMuted)),
+                          Text(
+                            app.companyName,
+                            style: const TextStyle(color: AppColors.textMuted),
+                          ),
                           const SizedBox(height: 4),
                           Row(
                             children: [
-                              const Icon(Icons.picture_as_pdf,
-                                  size: 14, color: AppColors.forestGreen),
+                              const Icon(
+                                Icons.picture_as_pdf,
+                                size: 14,
+                                color: AppColors.forestGreen,
+                              ),
                               const SizedBox(width: 4),
                               Text(
                                 '${app.cvFileName} (${app.cvSource})',
                                 style: const TextStyle(
-                                    fontSize: 12, fontWeight: FontWeight.w600),
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
                             ],
                           ),

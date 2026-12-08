@@ -34,7 +34,10 @@ class JobCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.cardSurface,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppColors.ink.withValues(alpha: 0.15), width: 2),
+        border: Border.all(
+          color: AppColors.ink.withValues(alpha: 0.15),
+          width: 2,
+        ),
         boxShadow: [
           BoxShadow(
             color: AppColors.ink.withValues(alpha: 0.08),
@@ -63,8 +66,10 @@ class JobCard extends StatelessWidget {
               ),
               if (compatibilityScore != null)
                 Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 4,
+                  ),
                   decoration: BoxDecoration(
                     color: AppColors.forestGreen.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(12),
@@ -100,30 +105,37 @@ class JobCard extends StatelessWidget {
             spacing: 8,
             runSpacing: 8,
             children: requiredSkills
-                .map((skill) => Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 12, vertical: 6),
-                      decoration: BoxDecoration(
-                        color: AppColors.bone,
-                        borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: AppColors.mutedGray),
+                .map(
+                  (skill) => Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 6,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.bone,
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(color: AppColors.mutedGray),
+                    ),
+                    child: Text(
+                      skill,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: AppColors.ink,
+                        fontWeight: FontWeight.w600,
                       ),
-                      child: Text(
-                        skill,
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          color: AppColors.ink,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ))
+                    ),
+                  ),
+                )
                 .toList(),
           ),
           const Spacer(),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              _buildBadge(Icons.attach_money,
-                  '\$${salaryMin / 1000}k - \$${salaryMax / 1000}k'),
+              // Integer division: `/` renders "120.0k" on native platforms.
+              _buildBadge(
+                Icons.attach_money,
+                '\$${salaryMin ~/ 1000}k - \$${salaryMax ~/ 1000}k',
+              ),
               _buildBadge(Icons.location_on_outlined, workStyle),
               _buildBadge(Icons.work_outline, experienceLevel),
             ],
@@ -133,20 +145,29 @@ class JobCard extends StatelessWidget {
     );
   }
 
+  /// Flexible so the three badges shrink (with ellipsis) on narrow phones
+  /// instead of overflowing the card.
   Widget _buildBadge(IconData icon, String label) {
-    return Row(
-      children: [
-        Icon(icon, size: 18, color: AppColors.forestGreen),
-        const SizedBox(width: 4),
-        Text(
-          label,
-          style: const TextStyle(
-            fontSize: 13,
-            fontWeight: FontWeight.w600,
-            color: AppColors.ink,
+    return Flexible(
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 18, color: AppColors.forestGreen),
+          const SizedBox(width: 4),
+          Flexible(
+            child: Text(
+              label,
+              overflow: TextOverflow.ellipsis,
+              maxLines: 1,
+              style: const TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: AppColors.ink,
+              ),
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

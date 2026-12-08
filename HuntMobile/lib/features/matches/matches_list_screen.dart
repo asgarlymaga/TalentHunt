@@ -20,13 +20,14 @@ class MatchesListScreen extends StatelessWidget {
     ];
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Mutual Matches'),
-      ),
+      appBar: AppBar(title: const Text('Mutual Matches')),
       body: SafeArea(
         child: mockMatches.isEmpty
             ? Center(
-                child: Text('No matches yet', style: theme.textTheme.titleLarge),
+                child: Text(
+                  'No matches yet',
+                  style: theme.textTheme.titleLarge,
+                ),
               )
             : ListView.builder(
                 padding: const EdgeInsets.all(16),
@@ -38,7 +39,10 @@ class MatchesListScreen extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: AppColors.forestGreen, width: 1.5),
+                      border: Border.all(
+                        color: AppColors.forestGreen,
+                        width: 1.5,
+                      ),
                     ),
                     child: ListTile(
                       leading: const CircleAvatar(
@@ -49,7 +53,9 @@ class MatchesListScreen extends StatelessWidget {
                         match['title']!,
                         style: const TextStyle(fontWeight: FontWeight.bold),
                       ),
-                      subtitle: Text('${match['company']} • ${match['matchedAt']}'),
+                      subtitle: Text(
+                        '${match['company']} • ${match['matchedAt']}',
+                      ),
                       trailing: const Icon(Icons.chevron_right),
                       onTap: () {
                         Navigator.of(context).push(

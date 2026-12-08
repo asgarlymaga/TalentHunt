@@ -34,7 +34,10 @@ class CvManagerScreen extends ConsumerWidget {
               Container(
                 width: double.infinity,
                 color: AppColors.clayRed.withValues(alpha: 0.15),
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 12,
+                ),
                 child: Row(
                   children: const [
                     Icon(Icons.warning_amber_rounded, color: AppColors.clayRed),
@@ -43,7 +46,9 @@ class CvManagerScreen extends ConsumerWidget {
                       child: Text(
                         'Default CV was deleted. Choose or generate a new default CV before swiping.',
                         style: TextStyle(
-                            color: AppColors.clayRed, fontWeight: FontWeight.bold),
+                          color: AppColors.clayRed,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
                   ],
@@ -62,11 +67,16 @@ class CvManagerScreen extends ConsumerWidget {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          const Icon(Icons.note_add_outlined,
-                              size: 48, color: AppColors.textMuted),
+                          const Icon(
+                            Icons.note_add_outlined,
+                            size: 48,
+                            color: AppColors.textMuted,
+                          ),
                           const SizedBox(height: 12),
-                          Text('No CVs available',
-                              style: theme.textTheme.titleLarge),
+                          Text(
+                            'No CVs available',
+                            style: theme.textTheme.titleLarge,
+                          ),
                           const SizedBox(height: 8),
                           ElevatedButton(
                             onPressed: () => _showAddCvOptions(context, ref),
@@ -110,59 +120,72 @@ class CvManagerScreen extends ConsumerWidget {
   }
 
   Widget _buildCvTile(BuildContext context, WidgetRef ref, CvDocument cv) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      decoration: BoxDecoration(
+    // Material (not a coloured Container) so the ListTile's ink splash is
+    // painted on the white card instead of hidden behind it.
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Material(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: cv.isPreferred ? AppColors.forestGreen : AppColors.mutedGray,
-          width: cv.isPreferred ? 2 : 1,
+        clipBehavior: Clip.antiAlias,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+          side: BorderSide(
+            color: cv.isPreferred ? AppColors.forestGreen : AppColors.mutedGray,
+            width: cv.isPreferred ? 2 : 1,
+          ),
         ),
-      ),
-      child: ListTile(
-        leading: Radio<bool>(
-          value: true,
-          groupValue: cv.isPreferred,
-          activeColor: AppColors.forestGreen,
-          onChanged: (_) {
-            ref.read(cvListProvider.notifier).setPreferredCv(cv.id);
-          },
-        ),
-        title: Text(
-          cv.fileName,
-          style: const TextStyle(fontWeight: FontWeight.bold),
-        ),
-        subtitle: Text(
-          'Source: ${cv.source} • Added ${cv.createdAt.day}/${cv.createdAt.month}',
-          style: const TextStyle(fontSize: 12, color: AppColors.textMuted),
-        ),
-        trailing: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            IconButton(
-              icon: const Icon(Icons.visibility_outlined, size: 20),
-              tooltip: 'Preview PDF',
-              onPressed: () {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text('Opening PDF Preview: ${cv.fileName}')),
-                );
-              },
-            ),
-            IconButton(
-              key: Key('delete_cv_${cv.id}'),
-              icon: const Icon(Icons.delete_outline,
-                  size: 20, color: AppColors.clayRed),
-              onPressed: () => _showDeleteConfirmation(context, ref, cv),
-            ),
-          ],
+        child: ListTile(
+          leading: Radio<bool>(
+            value: true,
+            groupValue: cv.isPreferred,
+            activeColor: AppColors.forestGreen,
+            onChanged: (_) {
+              ref.read(cvListProvider.notifier).setPreferredCv(cv.id);
+            },
+          ),
+          title: Text(
+            cv.fileName,
+            style: const TextStyle(fontWeight: FontWeight.bold),
+          ),
+          subtitle: Text(
+            'Source: ${cv.source} • Added ${cv.createdAt.day}/${cv.createdAt.month}',
+            style: const TextStyle(fontSize: 12, color: AppColors.textMuted),
+          ),
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              IconButton(
+                icon: const Icon(Icons.visibility_outlined, size: 20),
+                tooltip: 'Preview PDF',
+                onPressed: () {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text('Opening PDF Preview: ${cv.fileName}'),
+                    ),
+                  );
+                },
+              ),
+              IconButton(
+                key: Key('delete_cv_${cv.id}'),
+                icon: const Icon(
+                  Icons.delete_outline,
+                  size: 20,
+                  color: AppColors.clayRed,
+                ),
+                onPressed: () => _showDeleteConfirmation(context, ref, cv),
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
 
   void _showDeleteConfirmation(
-      BuildContext context, WidgetRef ref, CvDocument cv) {
+    BuildContext context,
+    WidgetRef ref,
+    CvDocument cv,
+  ) {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -194,7 +217,10 @@ class CvManagerScreen extends ConsumerWidget {
         child: Wrap(
           children: [
             ListTile(
-              leading: const Icon(Icons.picture_as_pdf, color: AppColors.forestGreen),
+              leading: const Icon(
+                Icons.picture_as_pdf,
+                color: AppColors.forestGreen,
+              ),
               title: const Text('Generate CV from Profile'),
               subtitle: const Text('Creates a formatted PDF via ICvGenerator'),
               onTap: () {
@@ -205,9 +231,13 @@ class CvManagerScreen extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.upload_file, color: AppColors.clayRed),
               title: const Text('Upload PDF/DOCX File'),
-              subtitle: const Text('Select a custom CV document from your device'),
+              subtitle: const Text(
+                'Select a custom CV document from your device',
+              ),
               onTap: () {
-                ref.read(cvListProvider.notifier).addCv(
+                ref
+                    .read(cvListProvider.notifier)
+                    .addCv(
                       CvDocument(
                         id: 'cv_upload_${DateTime.now().millisecondsSinceEpoch}',
                         source: 'Uploaded',

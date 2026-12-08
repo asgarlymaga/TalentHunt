@@ -27,7 +27,7 @@ class _ProfileSetupWizardState extends ConsumerState<ProfileSetupWizard> {
     'TypeScript',
     'Docker',
     'REST API',
-    'GraphQL'
+    'GraphQL',
   ];
 
   final List<String> _selectedSkills = ['Flutter', 'Dart'];
@@ -39,9 +39,7 @@ class _ProfileSetupWizardState extends ConsumerState<ProfileSetupWizard> {
     final theme = Theme.of(context);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text('Profile Setup (${_currentStep + 1}/3)'),
-      ),
+      appBar: AppBar(title: Text('Profile Setup (${_currentStep + 1}/3)')),
       body: SafeArea(
         child: Column(
           children: [
@@ -82,8 +80,10 @@ class _ProfileSetupWizardState extends ConsumerState<ProfileSetupWizard> {
                           padding: const EdgeInsets.symmetric(vertical: 14),
                           side: const BorderSide(color: AppColors.ink),
                         ),
-                        child: const Text('Back',
-                            style: TextStyle(color: AppColors.ink)),
+                        child: const Text(
+                          'Back',
+                          style: TextStyle(color: AppColors.ink),
+                        ),
                       ),
                     ),
                   if (_currentStep > 0) const SizedBox(width: 16),
@@ -122,7 +122,9 @@ class _ProfileSetupWizardState extends ConsumerState<ProfileSetupWizard> {
                                 );
                               }
                             },
-                      child: Text(_currentStep == 2 ? 'Finish & Select CV' : 'Continue'),
+                      child: Text(
+                        _currentStep == 2 ? 'Finish & Select CV' : 'Continue',
+                      ),
                     ),
                   ),
                 ],
@@ -142,7 +144,9 @@ class _ProfileSetupWizardState extends ConsumerState<ProfileSetupWizard> {
         children: [
           Text('Select Your Skills', style: theme.textTheme.headlineMedium),
           const SizedBox(height: 8),
-          const Text('Choose at least one core skill to power compatibility matching.'),
+          const Text(
+            'Choose at least one core skill to power compatibility matching.',
+          ),
           const SizedBox(height: 24),
           Wrap(
             spacing: 10,
@@ -180,11 +184,13 @@ class _ProfileSetupWizardState extends ConsumerState<ProfileSetupWizard> {
         children: [
           Text('Minimum Salary', style: theme.textTheme.headlineMedium),
           const SizedBox(height: 8),
-          const Text('Jobs below this threshold will score lower in compatibility.'),
+          const Text(
+            'Jobs below this threshold will score lower in compatibility.',
+          ),
           const SizedBox(height: 40),
           Center(
             child: Text(
-              '\$${_minSalary.toInt() / 1000}k / year',
+              '\$${_minSalary.toInt() ~/ 1000}k / year',
               style: theme.textTheme.displayLarge?.copyWith(
                 color: AppColors.forestGreen,
               ),
@@ -221,26 +227,39 @@ class _ProfileSetupWizardState extends ConsumerState<ProfileSetupWizard> {
           const SizedBox(height: 24),
           ...styles.map((style) {
             final isSelected = _selectedWorkStyle == style;
-            return Container(
-              margin: const EdgeInsets.only(bottom: 12),
-              decoration: BoxDecoration(
+            // Material (not a coloured Container) so the ListTile's ink
+            // splash is painted on the white card instead of hidden behind it.
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Material(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(
-                  color: isSelected ? AppColors.forestGreen : AppColors.mutedGray,
-                  width: isSelected ? 2 : 1,
+                clipBehavior: Clip.antiAlias,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  side: BorderSide(
+                    color: isSelected
+                        ? AppColors.forestGreen
+                        : AppColors.mutedGray,
+                    width: isSelected ? 2 : 1,
+                  ),
                 ),
-              ),
-              child: ListTile(
-                title: Text(style, style: const TextStyle(fontWeight: FontWeight.bold)),
-                trailing: isSelected
-                    ? const Icon(Icons.check_circle, color: AppColors.forestGreen)
-                    : null,
-                onTap: () {
-                  setState(() {
-                    _selectedWorkStyle = style;
-                  });
-                },
+                child: ListTile(
+                  title: Text(
+                    style,
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  trailing: isSelected
+                      ? const Icon(
+                          Icons.check_circle,
+                          color: AppColors.forestGreen,
+                        )
+                      : null,
+                  onTap: () {
+                    setState(() {
+                      _selectedWorkStyle = style;
+                    });
+                  },
+                ),
               ),
             );
           }),

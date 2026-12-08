@@ -1,0 +1,298 @@
+/*
+ * Stackt recruiter design system. Mirrors HuntMobile/lib/core/constants/app_colors.dart
+ * (bone / ink / forest-green / clay-red) and the "ticket / index-card" look of the seeker app.
+ * Feature components use these tokens and shared classes instead of a UI library.
+ */
+:root {
+  --bone: #f7f5f0;
+  --ink: #1e2022;
+  --forest: #2d5a27;
+  --forest-soft: #e6eee4;
+  --clay: #c84b31;
+  --clay-soft: #f6e3de;
+  --card: #ffffff;
+  --line: #e2e0d8;
+  --muted: #686d76;
+  --focus: #2d5a27;
+
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --gutter: 24px;
+
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --shadow: 0 1px 2px rgb(30 32 34 / 6%), 0 2px 8px rgb(30 32 34 / 6%);
+  --shadow-lg: 0 8px 24px rgb(30 32 34 / 14%);
+
+  color-scheme: light;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --gutter: 16px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bone);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+  margin: 0 0 var(--space-3);
+}
+h1 {
+  font-size: 2rem;
+}
+h2 {
+  font-size: 1.4rem;
+}
+h3 {
+  font-size: 1.1rem;
+}
+p {
+  margin: 0 0 var(--space-3);
+}
+a {
+  color: var(--forest);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Page header ---------- */
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+  flex-wrap: wrap;
+  h1 {
+    margin: 0;
+  }
+  .subtitle {
+    color: var(--muted);
+    margin: var(--space-1) 0 0;
+  }
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
+  background: var(--ink);
+  color: var(--bone);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 120ms ease,
+    color 120ms ease,
+    opacity 120ms ease;
+  &:hover:not(:disabled) {
+    background: #000;
+  }
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+.btn-primary {
+  background: var(--forest);
+  border-color: var(--forest);
+  &:hover:not(:disabled) {
+    background: #234a1f;
+  }
+}
+.btn-danger {
+  background: var(--clay);
+  border-color: var(--clay);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+  &:hover:not(:disabled) {
+    background: var(--card);
+  }
+}
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
+
+/* ---------- Cards (index-card look) ---------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: var(--space-5);
+}
+
+/* ---------- Forms ---------- */
+.form {
+  display: grid;
+  gap: var(--space-5);
+}
+.field {
+  display: grid;
+  gap: var(--space-1);
+  label {
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .hint {
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+  .error {
+    color: var(--clay);
+    font-size: 0.8rem;
+  }
+}
+.input,
+.select,
+.textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  &:focus {
+    outline: none;
+    border-color: var(--forest);
+  }
+  &.ng-invalid.ng-touched {
+    border-color: var(--clay);
+  }
+}
+.textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+@media (max-width: 640px) {
+  .row-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Chips ---------- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bone);
+  border: 1px solid var(--line);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+.chip-match {
+  background: var(--forest-soft);
+  border-color: transparent;
+  color: var(--forest);
+}
+.chip-miss {
+  background: var(--clay-soft);
+  border-color: transparent;
+  color: var(--clay);
+}
+
+/* ---------- Badges ---------- */
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--line);
+  color: var(--ink);
+}
+.badge-active {
+  background: var(--forest-soft);
+  color: var(--forest);
+}
+.badge-draft {
+  background: var(--line);
+  color: var(--muted);
+}
+
+/* ---------- States ---------- */
+.empty-state {
+  text-align: center;
+  color: var(--muted);
+  padding: var(--space-12) var(--space-4);
+  border: 1.5px dashed var(--line);
+  border-radius: var(--radius-lg);
+}
+.alert {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--clay-soft);
+  color: var(--clay);
+  font-size: 0.9rem;
+}
+.muted {
+  color: var(--muted);
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

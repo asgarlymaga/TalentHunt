@@ -6,12 +6,14 @@ class NetworkService {
   String? _jwtToken;
 
   NetworkService({String? baseUrl}) {
-    dio = Dio(BaseOptions(
-      baseUrl: baseUrl ?? 'http://localhost:5000/api',
-      connectTimeout: const Duration(seconds: 5),
-      receiveTimeout: const Duration(seconds: 5),
-      headers: {'Content-Type': 'application/json'},
-    ));
+    dio = Dio(
+      BaseOptions(
+        baseUrl: baseUrl ?? 'http://localhost:5000/api',
+        connectTimeout: const Duration(seconds: 5),
+        receiveTimeout: const Duration(seconds: 5),
+        headers: {'Content-Type': 'application/json'},
+      ),
+    );
 
     dio.interceptors.add(
       InterceptorsWrapper(

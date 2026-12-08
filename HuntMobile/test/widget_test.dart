@@ -9,14 +9,11 @@ import 'package:stackt_mobile/models/app_models.dart';
 import 'package:stackt_mobile/providers/app_providers.dart';
 
 void main() {
-  testWidgets('ProfileSetupWizard validates skills selection',
-      (WidgetTester tester) async {
+  testWidgets('ProfileSetupWizard validates skills selection', (
+    WidgetTester tester,
+  ) async {
     await tester.pumpWidget(
-      const ProviderScope(
-        child: MaterialApp(
-          home: ProfileSetupWizard(),
-        ),
-      ),
+      const ProviderScope(child: MaterialApp(home: ProfileSetupWizard())),
     );
 
     // Initial skills are pre-selected in state ('Flutter', 'Dart'), button is enabled
@@ -33,50 +30,48 @@ void main() {
     expect(btnWidget.onPressed, isNull);
   });
 
-  testWidgets('CvManagerScreen radio selection allows only one default CV',
-      (WidgetTester tester) async {
+  testWidgets('CvManagerScreen radio selection allows only one default CV', (
+    WidgetTester tester,
+  ) async {
     await tester.pumpWidget(
-      const ProviderScope(
-        child: MaterialApp(
-          home: CvManagerScreen(),
-        ),
-      ),
+      const ProviderScope(child: MaterialApp(home: CvManagerScreen())),
     );
 
     expect(find.text('CV Manager'), findsOneWidget);
     expect(find.text('Generated_CV.pdf'), findsOneWidget);
   });
 
-  testWidgets('CV Selection before swipe shows bottom sheet when PreferredCvId is null',
-      (WidgetTester tester) async {
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          seekerProfileProvider.overrideWith((ref) {
-            final notifier = SeekerProfileNotifier();
-            notifier.setPreferredCv(null); // No preferred CV set
-            return notifier;
-          }),
-        ],
-        child: const MaterialApp(
-          home: DiscoverScreen(),
+  testWidgets(
+    'CV Selection before swipe shows bottom sheet when PreferredCvId is null',
+    (WidgetTester tester) async {
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            seekerProfileProvider.overrideWith((ref) {
+              final notifier = SeekerProfileNotifier();
+              notifier.setPreferredCv(null); // No preferred CV set
+              return notifier;
+            }),
+          ],
+          child: const MaterialApp(home: DiscoverScreen()),
         ),
-      ),
-    );
+      );
 
-    // Try to click Apply button without a default CV selected
-    final applyBtn = find.byKey(const Key('apply_btn'));
-    expect(applyBtn, findsOneWidget);
-    await tester.tap(applyBtn);
-    await tester.pumpAndSettle();
+      // Try to click Apply button without a default CV selected
+      final applyBtn = find.byKey(const Key('apply_btn'));
+      expect(applyBtn, findsOneWidget);
+      await tester.tap(applyBtn);
+      await tester.pumpAndSettle();
 
-    // Verify bottom sheet appears with error message
-    expect(find.text('Choose a CV to apply'), findsOneWidget);
-    expect(find.byKey(const Key('go_to_cv_manager_btn')), findsOneWidget);
-  });
+      // Verify bottom sheet appears with error message
+      expect(find.text('Choose a CV to apply'), findsOneWidget);
+      expect(find.byKey(const Key('go_to_cv_manager_btn')), findsOneWidget);
+    },
+  );
 
-  testWidgets('SwipeCardStack handles threshold drag removing card',
-      (WidgetTester tester) async {
+  testWidgets('SwipeCardStack handles threshold drag removing card', (
+    WidgetTester tester,
+  ) async {
     final jobs = [
       Job(
         id: 'j1',

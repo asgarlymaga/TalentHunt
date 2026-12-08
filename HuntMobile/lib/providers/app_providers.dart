@@ -9,16 +9,24 @@ final networkServiceProvider = Provider<NetworkService>((ref) {
 /// Riverpod provider for active seeker profile
 final seekerProfileProvider =
     StateNotifierProvider<SeekerProfileNotifier, SeekerProfile>((ref) {
-  return SeekerProfileNotifier();
-});
+      return SeekerProfileNotifier();
+    });
 
 class SeekerProfileNotifier extends StateNotifier<SeekerProfile> {
   SeekerProfileNotifier()
-      : super(SeekerProfile(
+    : super(
+        SeekerProfile(
           skills: [],
           minSalary: 80000,
           workStyle: 'Remote',
-        ));
+          // Matches the seeded default CV in CvListNotifier. Seeded here rather than
+          // written from CvListNotifier's constructor: Riverpod forbids a provider
+          // from modifying another provider while it is being created.
+          preferredCvId: initialPreferredCvId,
+        ),
+      );
+
+  static const String initialPreferredCvId = 'cv_generated_1';
 
   void updateSkills(List<String> skills) {
     state = SeekerProfile(
@@ -58,8 +66,9 @@ class SeekerProfileNotifier extends StateNotifier<SeekerProfile> {
 }
 
 /// Riverpod provider for CV List management
-final cvListProvider =
-    StateNotifierProvider<CvListNotifier, List<CvDocument>>((ref) {
+final cvListProvider = StateNotifierProvider<CvListNotifier, List<CvDocument>>((
+  ref,
+) {
   return CvListNotifier(ref);
 });
 
@@ -67,19 +76,16 @@ class CvListNotifier extends StateNotifier<List<CvDocument>> {
   final Ref ref;
 
   CvListNotifier(this.ref)
-      : super([
-          CvDocument(
-            id: 'cv_generated_1',
-            source: 'Generated',
-            fileUrl: 'https://stackt.io/cvs/generated_1.pdf',
-            fileName: 'Generated_CV.pdf',
-            isPreferred: true,
-            createdAt: DateTime.now(),
-          ),
-        ]) {
-    // Sync initial default CV with profile
-    ref.read(seekerProfileProvider.notifier).setPreferredCv('cv_generated_1');
-  }
+    : super([
+        CvDocument(
+          id: SeekerProfileNotifier.initialPreferredCvId,
+          source: 'Generated',
+          fileUrl: 'https://stackt.io/cvs/generated_1.pdf',
+          fileName: 'Generated_CV.pdf',
+          isPreferred: true,
+          createdAt: DateTime.now(),
+        ),
+      ]);
 
   void setPreferredCv(String id) {
     state = state.map((cv) {
@@ -101,13 +107,16 @@ class CvListNotifier extends StateNotifier<List<CvDocument>> {
   }
 
   void deleteCv(String id) {
-    final deletedCv = state.firstWhere((c) => c.id == id,
-        orElse: () => CvDocument(
-            id: '',
-            source: '',
-            fileUrl: '',
-            fileName: '',
-            createdAt: DateTime.now()));
+    final deletedCv = state.firstWhere(
+      (c) => c.id == id,
+      orElse: () => CvDocument(
+        id: '',
+        source: '',
+        fileUrl: '',
+        fileName: '',
+        createdAt: DateTime.now(),
+      ),
+    );
 
     state = state.where((c) => c.id != id).toList();
 
@@ -118,7 +127,6 @@ class CvListNotifier extends StateNotifier<List<CvDocument>> {
   }
 
   void generateNewCv() {
-    final profile = ref.read(seekerProfileProvider);
     final newCv = CvDocument(
       id: 'cv_generated_${DateTime.now().millisecondsSinceEpoch}',
       source: 'Generated',
@@ -132,50 +140,52 @@ class CvListNotifier extends StateNotifier<List<CvDocument>> {
 }
 
 /// Riverpod provider for deck jobs
-final deckJobsProvider = StateNotifierProvider<DeckJobsNotifier, List<Job>>((ref) {
+final deckJobsProvider = StateNotifierProvider<DeckJobsNotifier, List<Job>>((
+  ref,
+) {
   return DeckJobsNotifier();
 });
 
 class DeckJobsNotifier extends StateNotifier<List<Job>> {
   DeckJobsNotifier()
-      : super([
-          Job(
-            id: 'job_1',
-            title: 'Senior Flutter Developer',
-            companyName: 'TechCorp',
-            oneLinePitch: 'Build high-volume consumer swiping experiences.',
-            requiredSkills: ['Flutter', 'Dart', 'Riverpod', 'REST API'],
-            salaryMin: 120000,
-            salaryMax: 150000,
-            workStyle: 'Remote',
-            experienceLevel: 'Senior',
-            compatibilityScore: 0.92,
-          ),
-          Job(
-            id: 'job_2',
-            title: 'Full Stack .NET Engineer',
-            companyName: 'Stackt Inc',
-            oneLinePitch: 'Architect async Hangfire pipelines for matching.',
-            requiredSkills: ['C#', 'ASP.NET Core', 'PostgreSQL', 'Docker'],
-            salaryMin: 110000,
-            salaryMax: 140000,
-            workStyle: 'Hybrid',
-            experienceLevel: 'Mid',
-            compatibilityScore: 0.85,
-          ),
-          Job(
-            id: 'job_3',
-            title: 'Frontend Angular Specialist',
-            companyName: 'RecruiterHub',
-            oneLinePitch: 'Design signal-based recruiter Kanban boards.',
-            requiredSkills: ['Angular', 'TypeScript', 'RxJS', 'SCSS'],
-            salaryMin: 100000,
-            salaryMax: 130000,
-            workStyle: 'Remote',
-            experienceLevel: 'Senior',
-            compatibilityScore: 0.78,
-          ),
-        ]);
+    : super([
+        Job(
+          id: 'job_1',
+          title: 'Senior Flutter Developer',
+          companyName: 'TechCorp',
+          oneLinePitch: 'Build high-volume consumer swiping experiences.',
+          requiredSkills: ['Flutter', 'Dart', 'Riverpod', 'REST API'],
+          salaryMin: 120000,
+          salaryMax: 150000,
+          workStyle: 'Remote',
+          experienceLevel: 'Senior',
+          compatibilityScore: 0.92,
+        ),
+        Job(
+          id: 'job_2',
+          title: 'Full Stack .NET Engineer',
+          companyName: 'Stackt Inc',
+          oneLinePitch: 'Architect async Hangfire pipelines for matching.',
+          requiredSkills: ['C#', 'ASP.NET Core', 'PostgreSQL', 'Docker'],
+          salaryMin: 110000,
+          salaryMax: 140000,
+          workStyle: 'Hybrid',
+          experienceLevel: 'Mid',
+          compatibilityScore: 0.85,
+        ),
+        Job(
+          id: 'job_3',
+          title: 'Frontend Angular Specialist',
+          companyName: 'RecruiterHub',
+          oneLinePitch: 'Design signal-based recruiter Kanban boards.',
+          requiredSkills: ['Angular', 'TypeScript', 'RxJS', 'SCSS'],
+          salaryMin: 100000,
+          salaryMax: 130000,
+          workStyle: 'Remote',
+          experienceLevel: 'Senior',
+          compatibilityScore: 0.78,
+        ),
+      ]);
 
   void removeTopCard() {
     if (state.isNotEmpty) {
@@ -187,8 +197,8 @@ class DeckJobsNotifier extends StateNotifier<List<Job>> {
 /// Provider for submitted applications
 final applicationsProvider =
     StateNotifierProvider<ApplicationsNotifier, List<ApplicationItem>>((ref) {
-  return ApplicationsNotifier();
-});
+      return ApplicationsNotifier();
+    });
 
 class ApplicationsNotifier extends StateNotifier<List<ApplicationItem>> {
   ApplicationsNotifier() : super([]);

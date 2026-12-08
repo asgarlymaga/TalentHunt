@@ -1,0 +1,18 @@
+@if (auth.isEmployer()) {
+  <header class="topbar">
+    <a class="brand" routerLink="/jobs">Stackt<span class="brand-dot">.</span> <span class="brand-sub">Recruiter</span></a>
+    <nav class="nav" aria-label="Main">
+      <a routerLink="/jobs" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Jobs</a>
+      <a routerLink="/jobs/new" routerLinkActive="active">Post a job</a>
+      <a routerLink="/profile" routerLinkActive="active">Company</a>
+    </nav>
+    <div class="account">
+      <span class="company">{{ auth.user()?.companyName }}</span>
+      <button type="button" class="btn btn-ghost btn-sm" (click)="logout()">Log out</button>
+    </div>
+  </header>
+}
+<main class="page">
+  <router-outlet />
+</main>
+<app-toast-host />

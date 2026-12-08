@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/constants/app_colors.dart';
 import '../../models/app_models.dart';
-import '../../providers/app_providers.dart';
 import '../../shared_widgets/job_card.dart';
 
 /// Centerpiece 3-card stack widget with custom gesture pan rotation physics:
@@ -14,11 +13,7 @@ class SwipeCardStack extends ConsumerStatefulWidget {
   final List<Job> jobs;
   final Function(Job job, bool isRightSwipe) onSwipe;
 
-  const SwipeCardStack({
-    super.key,
-    required this.jobs,
-    required this.onSwipe,
-  });
+  const SwipeCardStack({super.key, required this.jobs, required this.onSwipe});
 
   @override
   ConsumerState<SwipeCardStack> createState() => SwipeCardStackState();
@@ -79,7 +74,11 @@ class SwipeCardStackState extends ConsumerState<SwipeCardStack>
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: const [
-              Icon(Icons.check_circle_outline, size: 64, color: AppColors.forestGreen),
+              Icon(
+                Icons.check_circle_outline,
+                size: 64,
+                color: AppColors.forestGreen,
+              ),
               SizedBox(height: 16),
               Text(
                 'You\'re all caught up!',
@@ -114,8 +113,11 @@ class SwipeCardStackState extends ConsumerState<SwipeCardStack>
     );
   }
 
-  Widget _buildBackgroundCard(Job job,
-      {required double scale, required double translateY}) {
+  Widget _buildBackgroundCard(
+    Job job, {
+    required double scale,
+    required double translateY,
+  }) {
     return Transform.translate(
       offset: Offset(0, translateY),
       child: Transform.scale(
@@ -172,10 +174,14 @@ class SwipeCardStackState extends ConsumerState<SwipeCardStack>
                       angle: -0.2,
                       child: Container(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 16, vertical: 8),
+                          horizontal: 16,
+                          vertical: 8,
+                        ),
                         decoration: BoxDecoration(
                           border: Border.all(
-                              color: AppColors.forestGreen, width: 3),
+                            color: AppColors.forestGreen,
+                            width: 3,
+                          ),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: const Text(
@@ -197,9 +203,14 @@ class SwipeCardStackState extends ConsumerState<SwipeCardStack>
                       angle: 0.2,
                       child: Container(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 16, vertical: 8),
+                          horizontal: 16,
+                          vertical: 8,
+                        ),
                         decoration: BoxDecoration(
-                          border: Border.all(color: AppColors.clayRed, width: 3),
+                          border: Border.all(
+                            color: AppColors.clayRed,
+                            width: 3,
+                          ),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: const Text(
