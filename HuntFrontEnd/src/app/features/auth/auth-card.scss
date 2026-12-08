@@ -1,0 +1,102 @@
+/* Shared by LoginComponent and RegisterComponent: centered index card, no top bar. */
+:host {
+  display: grid;
+  place-items: center;
+  min-height: calc(100vh - 2 * var(--space-12));
+  padding: var(--space-4) 0;
+}
+
+.auth {
+  width: 100%;
+  max-width: 420px;
+}
+
+.wordmark {
+  display: block;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-decoration: none;
+  margin-bottom: var(--space-1);
+  .dot {
+    color: var(--forest);
+  }
+}
+
+.tagline {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-6);
+}
+
+.card {
+  padding: var(--space-6);
+  /* Ticket look from the seeker app: a thin forest rule across the top edge. */
+  border-top: 4px solid var(--forest);
+  h1 {
+    font-size: 1.6rem;
+    margin-bottom: var(--space-1);
+  }
+  .lede {
+    color: var(--muted);
+    margin-bottom: var(--space-5);
+  }
+}
+
+.form {
+  gap: var(--space-4);
+}
+
+.submit {
+  width: 100%;
+  margin-top: var(--space-1);
+}
+
+.switch {
+  text-align: center;
+  margin: var(--space-5) 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.demo {
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border: 1.5px dashed var(--line);
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  code {
+    font-family: var(--font-mono);
+    color: var(--ink);
+    word-break: break-all;
+  }
+  p {
+    margin: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  :host {
+    place-items: start center;
+    min-height: auto;
+  }
+  .card {
+    padding: var(--space-5) var(--space-4);
+  }
+  .wordmark {
+    font-size: 2.1rem;
+  }
+}
